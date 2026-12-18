@@ -1,4 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Zahny Fathima's portfolio: AI and Data Science student at Middlesex University Dubai.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Zahny's Portfolio</title>
+<meta name="claude:search" content="An interactive portfolio set in a moody night-time desk scene. A retro monitor boots with the title, and pinned sticky notes open into cards about the person, their education, projects with demo videos and photos, hackathons and experience. Also a personal website or student portfolio.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,6 +155,17 @@ button{font:inherit;color:inherit}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
 .tags li{border:1px solid rgba(29,36,48,.28);border-radius:999px;padding:3px 10px;font-size:12px;border-top-style:solid}
 .entries .lnk{color:#1d2430;font-weight:700;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.clip{margin:10px 0 4px;padding:6px 6px 8px;background:#f4f1ea;border-radius:2px;box-shadow:0 2px 6px rgba(10,18,32,.28);transform:rotate(-.6deg)}
+.clip video{display:block;width:100%;height:auto;max-width:100%;border-radius:1px;background:#0e1216}
+.pics{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.pic{border:0;padding:5px 5px 14px;background:#f4f1ea;border-radius:2px;cursor:zoom-in;box-shadow:0 2px 6px rgba(10,18,32,.28);transform:rotate(var(--t,0deg));transition:transform .2s}
+.pic:hover,.pic:focus-visible{transform:rotate(0) scale(1.04)}
+.pic img{display:block;height:96px;width:auto;max-width:100%;object-fit:cover}
+.lightbox{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(6,9,13,.86);cursor:zoom-out;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lightbox[hidden]{display:none!important}
+.lightbox img{max-width:100%;max-height:100%;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.entries .links{display:flex;flex-wrap:wrap;gap:6px 18px}
 .entries .soon{opacity:.6;font-style:italic}
 .note-hint{margin:16px 0 0;font-family:var(--f-hand);font-size:22px;color:rgba(29,36,48,.65)}
 .placeholder{margin:16px 0 0;font-size:12.5px;background:rgba(255,255,255,.4);border-radius:6px;padding:8px 12px;color:rgba(29,36,48,.75)}
@@ -158,6 +177,9 @@ button{font:inherit;color:inherit}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
 }
 </style>
+</head>
+<body>
+
 
 <div class="stage" id="stage">
   <div class="scene instant" id="scene">
@@ -370,6 +392,7 @@ button{font:inherit;color:inherit}
 <div class="hint" id="hint"><i></i>Tap a pinned sticky note</div>
 
 <div class="veil" id="veil"></div>
+<div class="lightbox" id="lightbox" hidden><img id="lightboxImg" alt=""></div>
 <section class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle" hidden>
   <button class="close" id="closeBtn" type="button" aria-label="Back to the desk">×</button>
   <div class="card-body" id="cardBody"></div>
@@ -413,17 +436,17 @@ const NOTES = {
   education: { color: '#adbac5', title: 'education', sub: 'Where I study',
     html: '<ul class="entries"><li><div class="row1"><h3>Middlesex University Dubai</h3><span class="when">2nd year</span></div><p class="role">BSc AI and Data Science</p></li></ul>' },
   projects: { color: '#a5bd98', title: 'my projects', sub: 'Things I\'ve built', items: [
-    { when: '2026', title: 'Inventra', role: 'Agentic AI planning platform · team of 5', desc: 'Built for Tradeling Group\'s challenge at FutureMindz Fest, where it won 1st place. Inventra tackles inventory imbalance: it forecasts demand, watches for supply disruptions, and recommends what to move, reorder or hold. It\'s designed so a business can trust it with big decisions. Every recommendation is stress-tested and labelled Robust, Fragile or Harmful, and Harmful plans can\'t be approved. It shows the breaking point of each plan, blocks approval when the data has changed since you last looked, and re-plans on its own when a supplier delay notice lands in its inbox.', tags: ['Agentic AI', 'Demand forecasting', 'Supply chain'], link: 'https://lnkd.in/dau96kHQ', linkText: 'See Inventra' },
-    { when: '2026', title: 'ORION', role: 'AI talent & onboarding partner · team of 4', desc: 'Built in a single weekend for the Space42 Bounty Challenge, where it placed 3rd. Candidates upload a CV and get instant eligibility matching against a role\'s non-negotiable skills, then take a behavioural AI assessment by voice or text while their CV is evaluated technically in parallel. A combined score ranks candidates on the HR dashboard for shortlisting. It also has live application tracking, a LangChain + RAG chatbot that answers questions from company documents, a Day One plan for new hires, and a "Talent Orbit" that keeps rejected candidates re-ranked for future roles.', tags: ['LangChain', 'RAG', 'Voice AI', 'HR dashboard'] },
-    { when: '2026', title: 'ILMA', role: 'Femtech app & research project · team of 5', desc: 'Less than 4% of medical research goes into women\'s health. ILMA lets women in the GCC scan skincare and pharmaceutical products to see how thoroughly they were researched for female biology. Our Female-Centric Score (FCS) rates products on ingredient safety, hormonal relevance, transparency and skin-tone evidence, with personalised guidance that stays on the device. A dashboard helps surface under-researched topics to research funders. Supervised by Dr. Engie Bashir.', tags: ['Femtech', 'Scoring model', 'On-device AI', 'Health data'] },
-    { when: '—', title: 'Bouncer', role: '', desc: '', tags: [], todo: true },
-    { when: '—', title: 'MLens', role: '', desc: '', tags: [], todo: true },
-    { when: '—', title: 'Haven', role: '', desc: '', tags: [], todo: true } ] },
+    { video: 'inventra', when: '2026', title: 'Inventra', role: 'Agentic AI planning platform · team of 5', desc: 'Built for Tradeling Group\'s challenge at FutureMindz Fest, where it won 1st place. Inventra tackles inventory imbalance: it forecasts demand, watches for supply disruptions, and recommends what to move, reorder or hold. It\'s designed so a business can trust it with big decisions. Every recommendation is stress-tested and labelled Robust, Fragile or Harmful, and Harmful plans can\'t be approved. It shows the breaking point of each plan, blocks approval when the data has changed since you last looked, and re-plans on its own when a supplier delay notice lands in its inbox.', tags: ['Agentic AI', 'Demand forecasting', 'Supply chain'], links: [['https://inventra-nine-ochre.vercel.app/', 'Try the live demo'], ['https://lnkd.in/dau96kHQ', 'Read the LinkedIn post']] },
+    { pics: [['space42-1','Team ORION holding the Space42 Bounty third-place cheque']], when: '2026', title: 'ORION', role: 'AI talent & onboarding partner · team of 4', desc: 'Built in a single weekend for the Space42 Bounty Challenge, where it placed 3rd. Candidates upload a CV and get instant eligibility matching against a role\'s non-negotiable skills, then take a behavioural AI assessment by voice or text while their CV is evaluated technically in parallel. A combined score ranks candidates on the HR dashboard for shortlisting. It also has live application tracking, a LangChain + RAG chatbot that answers questions from company documents, a Day One plan for new hires, and a "Talent Orbit" that keeps rejected candidates re-ranked for future roles.', tags: ['LangChain', 'RAG', 'Voice AI', 'HR dashboard'] },
+    { pics: [['udpitch-3','ILMA app home screen'],['udpitch-1','ILMA pitch deck on a laptop'],['digihealth-2','Presenting the ILMA research poster']], when: '2026', title: 'ILMA', role: 'Femtech app & research project · team of 5', desc: 'Less than 4% of medical research goes into women\'s health. ILMA lets women in the GCC scan skincare and pharmaceutical products to see how thoroughly they were researched for female biology. Our Female-Centric Score (FCS) rates products on ingredient safety, hormonal relevance, transparency and skin-tone evidence, with personalised guidance that stays on the device. A dashboard helps surface under-researched topics to research funders. Supervised by Dr. Engie Bashir.', tags: ['Femtech', 'Scoring model', 'On-device AI', 'Health data'] },
+    { video: 'bouncer', when: '2026', title: 'Bouncer', role: 'Chrome extension · on-device AI', desc: 'Bouncer runs a locked focus timer and throws out distracting tabs on sight. Every tab title is classified on your own device with Chrome\'s built-in Prompt API, with a keyword fallback when the model isn\'t available, so your browsing never leaves your computer. Your always-allowed list comes first, then your blocklist, then the classifier. The timer is locked with chrome.alarms, so it can\'t be stopped early from the popup. For real emergencies there\'s an override, but only after you win a short memory game. A dashboard shows session history and distraction stats, with optional sync to your own Supabase project.', tags: ['Chrome Prompt API', 'On-device classification', 'Manifest V3', 'Supabase'] },
+    { video: 'haven', when: '2026', title: 'Haven', role: 'Household finance dashboard · Supabase', desc: 'Haven brings a household\'s accounts, bills, spending, debts, investments and goals into one dashboard. Investments are valued live (units × Finnhub price × USD/AED) with a 1-year return and a 12-month chart, and a market pulse shows Buy, Hold or Sell signals. It tracks daily net worth and monthly cash flow, and has goals, a 30-day plan and a scenario lab for changes like cutting subscriptions or paying down debt. Every Monday, Foresight writes a risk report that flags things like a bill bigger than its account, spending above income or a thin emergency fund, each with its cause, severity and a fix. The analysis runs inside the database, so no financial data goes to a third party. It\'s locked down with row level security on every table, owner, member and viewer roles, invite-only sign-up and an append-only audit log.', tags: ['Supabase', 'Row level security', 'Live market data', 'Risk reports'], link: 'https://haven-dashboard-iota.vercel.app/', linkText: 'Try the live demo' },
+    { when: '—', title: 'MLens', role: '', desc: '', tags: [], todo: true } ] },
   hackathons: { color: '#b6aad0', title: 'hackathons & events', sub: 'Competitions, pitches and showcases', items: [
-    { when: 'Nov 2026', title: 'FutureMindz Fest 2026', role: '1st place · Dubai CommerCity × Wellington Campus', desc: 'Three days, sixteen universities, one real-world problem. Our team, the Trojans, represented Middlesex University Dubai and took on Tradeling Group\'s inventory imbalance challenge. We built Inventra, an agentic AI planning platform, and won 1st place.', tags: ['Inventra', 'Agentic AI', 'Hackathon'] },
-    { when: 'Sep 2026', title: 'Digi-Health Lab Symposium', role: '3rd place, Student Research Showcase · Middlesex University Dubai', desc: 'ILMA was one of 14 student research projects selected to present at the university\'s first Digi-Health Lab Symposium, alongside healthcare, government, academic and industry speakers. Attendees voted it their 3rd favourite project.', tags: ['ILMA', 'Health informatics', 'Research'] },
-    { when: 'May 2026', title: 'University of Dubai Pitch Competition', role: 'Finalist · top 12 of 77 teams', desc: 'Our first public pitch of ILMA. We made it through the semi-finals of 30 teams into the final 12, pitching alongside teams with working prototypes and existing companies.', tags: ['ILMA', 'Pitching', 'Femtech'] },
-    { when: 'Feb 2026', title: 'Space42 Bounty Challenge', role: '3rd place · GDG on Campus, University of Birmingham Dubai', desc: 'A weekend hackathon where our team of four designed and built ORION, an AI-powered talent and onboarding partner, and presented it to the judges.', tags: ['ORION', 'Hackathon', 'GDG'] } ] },
+    { pics: [['futuremindz-1','The Trojans on stage as FutureMindz Fest winning team'],['futuremindz-3','Live demo of Inventra on stage'],['futuremindz-2','Holding the FutureMindz Fest award']], when: 'Nov 2026', title: 'FutureMindz Fest 2026', role: '1st place · Dubai CommerCity × Wellington Campus', desc: 'Three days, sixteen universities, one real-world problem. Our team, the Trojans, represented Middlesex University Dubai and took on Tradeling Group\'s inventory imbalance challenge. We built Inventra, an agentic AI planning platform, and won 1st place.', tags: ['Inventra', 'Agentic AI', 'Hackathon'] },
+    { pics: [['digihealth-2','Presenting the ILMA research poster'],['digihealth-1','With the organisers at the Digi-Health Lab Symposium'],['digihealth-3','A talk at the Digi-Health Lab Symposium']], when: 'Sep 2026', title: 'Digi-Health Lab Symposium', role: '3rd place, Student Research Showcase · Middlesex University Dubai', desc: 'ILMA was one of 14 student research projects selected to present at the university\'s first Digi-Health Lab Symposium, alongside healthcare, government, academic and industry speakers. Attendees voted it their 3rd favourite project.', tags: ['ILMA', 'Health informatics', 'Research'] },
+    { pics: [['udpitch-2','Pitching ILMA at the University of Dubai Pitch finals'],['udpitch-1','ILMA pitch deck']], when: 'May 2026', title: 'University of Dubai Pitch Competition', role: 'Finalist · top 12 of 77 teams', desc: 'Our first public pitch of ILMA. We made it through the semi-finals of 30 teams into the final 12, pitching alongside teams with working prototypes and existing companies.', tags: ['ILMA', 'Pitching', 'Femtech'] },
+    { pics: [['space42-1','Team holding the Space42 Bounty third-place cheque']], when: 'Feb 2026', title: 'Space42 Bounty Challenge', role: '3rd place · GDG on Campus, University of Birmingham Dubai', desc: 'A weekend hackathon where our team of four designed and built ORION, an AI-powered talent and onboarding partner, and presented it to the judges.', tags: ['ORION', 'Hackathon', 'GDG'] } ] },
   experience: { color: '#d3cbab', title: 'experience', sub: 'Where I\'ve worked and led', items: [
     { when: 'Nov 2026 — Now', title: 'Middlesex Innovation Hub (MIH)', role: 'Student body · Middlesex University Dubai', desc: '', tags: [] },
     { when: 'Oct 2026 — Now', title: 'Student Lead Assistant', role: 'Middlesex University Dubai · Internship', desc: '', tags: [] },
@@ -433,15 +456,24 @@ const NOTES = {
 };
 const ORDER = ['about', 'education', 'projects', 'hackathons', 'experience'];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function media(it){
+  if (it.video) return '<div class="clip"><video src="media/' + it.video + '.mp4" poster="media/' + it.video + '-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="' + esc(it.title) + ' demo video"></video></div>';
+  if (it.pics) return '<div class="pics">' + it.pics.map(([f, alt], i) => '<button type="button" class="pic" style="--t:' + [-2.5, 1.8, -1.2][i % 3] + 'deg" data-full="media/' + f + '.webp" aria-label="Enlarge photo: ' + esc(alt) + '"><img src="media/' + f + '.webp" alt="' + esc(alt) + '" loading="lazy"></button>').join('') + '</div>';
+  return '';
+}
 function render(key){
   const n = NOTES[key];
   let h = '<h2 id="cardTitle">' + esc(n.title) + '</h2><p class="sub">' + esc(n.sub) + '</p>';
   if (n.html) h += n.html;
-  if (n.items) h += '<ul class="entries">' + n.items.map(it => '<li><div class="row1"><h3>' + esc(it.title) + '</h3><span class="when">' + esc(it.when) + '</span></div>' + (it.role ? '<p class="role">' + esc(it.role) + '</p>' : '') + (it.desc ? '<p class="d">' + esc(it.desc) + '</p>' : '') + (it.todo ? '<p class="d soon">Write-up coming soon.</p>' : '') + (it.link ? '<p class="d"><a class="lnk" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.linkText || 'Open') + ' ↗</a></p>' : '') + (it.tags.length ? '<ul class="tags">' + it.tags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + '</li>').join('') + '</ul>';
+  if (n.items) h += '<ul class="entries">' + n.items.map(it => '<li><div class="row1"><h3>' + esc(it.title) + '</h3><span class="when">' + esc(it.when) + '</span></div>' + (it.role ? '<p class="role">' + esc(it.role) + '</p>' : '') + media(it) + (it.desc ? '<p class="d">' + esc(it.desc) + '</p>' : '') + (it.todo ? '<p class="d soon">Project in process.</p>' : '') + ((it.links || (it.link ? [[it.link, it.linkText || 'Open']] : [])).length ? '<p class="d links">' + (it.links || [[it.link, it.linkText || 'Open']]).map(([u, l]) => '<a class="lnk" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l) + ' ↗</a>').join('') + '</p>' : '') + (it.tags.length ? '<ul class="tags">' + it.tags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + '</li>').join('') + '</ul>';
   h += '<div class="others">' + ORDER.filter(k => k !== key).map((k, i) => '<button type="button" data-go="' + k + '" style="background:' + NOTES[k].color + ';--r:' + [-3, 2, -1, 3][i] + 'deg">' + esc(NOTES[k].title) + '</button>').join('') + '</div>';
   $('cardBody').innerHTML = h;
   $('cardBody').scrollTop = 0;
   card.style.setProperty('--paper', n.color);
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { root: $('cardBody'), threshold: .5 });
+    $('cardBody').querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); io.observe(v); });
+  }
 }
 
 /* open / close */
@@ -485,6 +517,7 @@ async function open(key){
 }
 async function closeCard(toDesk = true){
   if (card.hidden) return;
+  card.querySelectorAll('video').forEach(v => v.pause());
   const btn = document.querySelector('.note[data-key="' + current + '"]');
   if (!reduce){
     const r = btn.getBoundingClientRect();
@@ -504,7 +537,7 @@ async function close(){ if (busy || !current) return; busy = true; await closeCa
 document.querySelectorAll('.note').forEach(b => b.addEventListener('click', () => open(b.dataset.key)));
 $('closeBtn').addEventListener('click', close);
 veil.addEventListener('click', close);
-$('cardBody').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { busy = false; switchTo(g.dataset.go); } });
+$('cardBody').addEventListener('click', e => { const p = e.target.closest('.pic'); if (p) { const im = p.querySelector('img'); $('lightboxImg').src = p.dataset.full; $('lightboxImg').alt = im.alt; $('lightbox').hidden = false; return; } const g = e.target.closest('[data-go]'); if (g) { busy = false; switchTo(g.dataset.go); } });
 async function switchTo(key){
   if (busy) return; busy = true;
   await closeCard(false);
@@ -512,7 +545,8 @@ async function switchTo(key){
   current = null;
   open(key);
 }
-addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+$('lightbox').addEventListener('click', () => { $('lightbox').hidden = true; });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('lightbox').hidden) { $('lightbox').hidden = true; return; } close(); } });
 addEventListener('resize', () => {
   scene.classList.add('instant');
   frame();
@@ -523,3 +557,6 @@ addEventListener('resize', () => {
   requestAnimationFrame(() => scene.classList.remove('instant'));
 });
 </script>
+
+</body>
+</html>
