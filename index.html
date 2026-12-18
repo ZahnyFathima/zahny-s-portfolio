@@ -166,6 +166,8 @@ button{font:inherit;color:inherit}
 .lightbox[hidden]{display:none!important}
 .lightbox img{max-width:100%;max-height:100%;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 .entries .links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.entries .pts{list-style:disc;padding-left:1.2em;margin:8px 0 0}
+.entries .pts li{padding:0;border:0;margin:0 0 6px}
 .entries .soon{opacity:.6;font-style:italic}
 .note-hint{margin:16px 0 0;font-family:var(--f-hand);font-size:22px;color:rgba(29,36,48,.65)}
 .placeholder{margin:16px 0 0;font-size:12.5px;background:rgba(255,255,255,.4);border-radius:6px;padding:8px 12px;color:rgba(29,36,48,.75)}
@@ -448,9 +450,9 @@ const NOTES = {
     { pics: [['udpitch-2','Pitching ILMA at the University of Dubai Pitch finals'],['udpitch-1','ILMA pitch deck']], when: 'May 2026', title: 'University of Dubai Pitch Competition', role: 'Finalist · top 12 of 77 teams', desc: 'Our first public pitch of ILMA. We made it through the semi-finals of 30 teams into the final 12, pitching alongside teams with working prototypes and existing companies.', tags: ['ILMA', 'Pitching', 'Femtech'] },
     { pics: [['space42-1','Team holding the Space42 Bounty third-place cheque']], when: 'Feb 2026', title: 'Space42 Bounty Challenge', role: '3rd place · GDG on Campus, University of Birmingham Dubai', desc: 'A weekend hackathon where our team of four designed and built ORION, an AI-powered talent and onboarding partner, and presented it to the judges.', tags: ['ORION', 'Hackathon', 'GDG'] } ] },
   experience: { color: '#d3cbab', title: 'experience', sub: 'Where I\'ve worked and led', items: [
-    { when: 'Nov 2026 — Now', title: 'Middlesex Innovation Hub (MIH)', role: 'Student body · Middlesex University Dubai', desc: '', tags: [] },
-    { when: 'Oct 2026 — Now', title: 'Student Lead Assistant', role: 'Middlesex University Dubai · Internship', desc: '', tags: [] },
-    { when: 'Sep 2026 — Now', title: 'Events Lead', role: 'Odoo Tech Club, MDX Dubai · Part-time', desc: '', tags: [] },
+    { when: 'Nov 2026 — Now', title: 'Middlesex Innovation Hub (MIH)', role: 'Student body · Middlesex University Dubai', points: ['Took part in multiple innovation workshops and organised events that build entrepreneurial thinking across campus.', 'Volunteered at Entrepreneurship Week, supporting the programme from the inside.'], tags: [] },
+    { when: 'Oct 2026 — Now', title: 'Student Lead Assistant', role: 'Middlesex University Dubai · Internship', points: ['Supported lectures and labs on the ground, helping professors manage classrooms and student working sessions.', 'Attended and supported university events, working alongside faculty and students.'], tags: [] },
+    { when: 'Sep 2026 — Now', title: 'Events Lead', role: 'Odoo Tech Club, MDX Dubai · Part-time', points: ['Involved in running Odoo talks and hackathons that get students building with real business software.', 'Helped deliver Odoo workshops across the university, turning curiosity into hands-on skills.'], tags: [] },
     { when: 'Jun — Jul 2026', title: 'Machine Learning Intern', role: 'Codveda Technologies · Remote', desc: 'Cleaned and preprocessed data for a training pipeline, trained and fine-tuned a model with scikit-learn, tuned its hyperparameters, and used F1-score to find error patterns and guide the next iteration.', tags: ['scikit-learn', 'Data pipelines', 'Model evaluation'] },
     { when: '2022 — 2025', title: 'Student leadership', role: 'New Indian Model School, Dubai', desc: 'Under-Secretary General of the MUN Secretariat (2024–25), running committees, agendas and conference logistics. Deputy Head Girl (2023–24), helping lead the student body and organise school events. IT Prefect (2022–23), supporting the IT department across classrooms, labs and events.', tags: ['Leadership', 'Event planning', 'MUN'] } ] }
 };
@@ -465,7 +467,7 @@ function render(key){
   const n = NOTES[key];
   let h = '<h2 id="cardTitle">' + esc(n.title) + '</h2><p class="sub">' + esc(n.sub) + '</p>';
   if (n.html) h += n.html;
-  if (n.items) h += '<ul class="entries">' + n.items.map(it => '<li><div class="row1"><h3>' + esc(it.title) + '</h3><span class="when">' + esc(it.when) + '</span></div>' + (it.role ? '<p class="role">' + esc(it.role) + '</p>' : '') + media(it) + (it.desc ? '<p class="d">' + esc(it.desc) + '</p>' : '') + (it.todo ? '<p class="d soon">Project in process.</p>' : '') + ((it.links || (it.link ? [[it.link, it.linkText || 'Open']] : [])).length ? '<p class="d links">' + (it.links || [[it.link, it.linkText || 'Open']]).map(([u, l]) => '<a class="lnk" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l) + ' ↗</a>').join('') + '</p>' : '') + (it.tags.length ? '<ul class="tags">' + it.tags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + '</li>').join('') + '</ul>';
+  if (n.items) h += '<ul class="entries">' + n.items.map(it => '<li><div class="row1"><h3>' + esc(it.title) + '</h3><span class="when">' + esc(it.when) + '</span></div>' + (it.role ? '<p class="role">' + esc(it.role) + '</p>' : '') + media(it) + (it.desc ? '<p class="d">' + esc(it.desc) + '</p>' : '') + (it.points ? '<ul class="d pts">' + it.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + (it.todo ? '<p class="d soon">Project in process.</p>' : '') + ((it.links || (it.link ? [[it.link, it.linkText || 'Open']] : [])).length ? '<p class="d links">' + (it.links || [[it.link, it.linkText || 'Open']]).map(([u, l]) => '<a class="lnk" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l) + ' ↗</a>').join('') + '</p>' : '') + (it.tags.length ? '<ul class="tags">' + it.tags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + '</li>').join('') + '</ul>';
   h += '<div class="others">' + ORDER.filter(k => k !== key).map((k, i) => '<button type="button" data-go="' + k + '" style="background:' + NOTES[k].color + ';--r:' + [-3, 2, -1, 3][i] + 'deg">' + esc(NOTES[k].title) + '</button>').join('') + '</div>';
   $('cardBody').innerHTML = h;
   $('cardBody').scrollTop = 0;
