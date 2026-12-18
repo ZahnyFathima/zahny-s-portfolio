@@ -164,6 +164,11 @@ button{font:inherit;color:inherit}
 .lightbox{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(6,9,13,.86);cursor:zoom-out;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lightbox[hidden]{display:none!important}
+.aboutpic{margin:16px 0 0;width:min(240px,72%);padding:6px 6px 12px;background:#f4f1ea;border-radius:2px;box-shadow:0 2px 8px rgba(10,18,32,.3);transform:rotate(-1.4deg)}
+.aboutpic img{display:block;width:100%;height:auto;border-radius:1px}
+.hoverzoom{position:fixed;z-index:25;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(88vw,980px);padding:10px 10px 16px;background:#f4f1ea;border-radius:3px;box-shadow:0 24px 60px rgba(0,0,0,.5);pointer-events:none;will-change:transform,opacity}
+.hoverzoom[hidden]{display:none!important}
+.hoverzoom img,.hoverzoom video{display:block;width:auto;height:auto;max-width:100%;max-height:82vh;border-radius:2px;background:#0e1216}
 .lightbox img{max-width:100%;max-height:100%;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 .entries .links{display:flex;flex-wrap:wrap;gap:6px 18px}
 .entries .pts{list-style:disc;padding-left:1.2em;margin:8px 0 0}
@@ -434,7 +439,7 @@ const boot = () => requestAnimationFrame(() => stage.classList.add('on'));
 /* content */
 const NOTES = {
   about: { color: '#a3b9cb', title: 'about me', sub: 'Hi, I\'m Zahny',
-    html: '<p class="lead">I\'m a second-year AI and Data Science student at Middlesex University Dubai.</p><p>I like building things, entering hackathons and learning by making. This desk is where I keep it all: pull off another note to see my projects, the competitions I\'ve joined and where I\'ve worked.</p>' },
+    html: '<p class="lead">I\'m a second-year AI and Data Science student at Middlesex University Dubai.</p><p>I like building things, entering hackathons and learning by making. This desk is where I keep it all: pull off another note to see my projects, the competitions I\'ve joined and where I\'ve worked.</p><figure class="aboutpic"><img src="media/about-me.webp" alt="Zahny smiling in a park at sunset" loading="lazy"></figure>' },
   education: { color: '#adbac5', title: 'education', sub: 'Where I study',
     html: '<ul class="entries"><li><div class="row1"><h3>Middlesex University Dubai</h3><span class="when">2nd year</span></div><p class="role">BSc AI and Data Science</p></li></ul>' },
   projects: { color: '#a5bd98', title: 'my projects', sub: 'Things I\'ve built', items: [
@@ -446,7 +451,7 @@ const NOTES = {
     { when: '—', title: 'MLens', role: '', desc: '', tags: [], todo: true } ] },
   hackathons: { color: '#b6aad0', title: 'hackathons & events', sub: 'Competitions, pitches and showcases', items: [
     { pics: [['futuremindz-1','The Trojans on stage as FutureMindz Fest winning team'],['futuremindz-3','Live demo of Inventra on stage'],['futuremindz-2','Holding the FutureMindz Fest award']], when: 'Nov 2026', title: 'FutureMindz Fest 2026', role: '1st place · Dubai CommerCity × Wellington Campus', desc: 'Three days, sixteen universities, one real-world problem. Our team, the Trojans, represented Middlesex University Dubai and took on Tradeling Group\'s inventory imbalance challenge. We built Inventra, an agentic AI planning platform, and won 1st place.', tags: ['Inventra', 'Agentic AI', 'Hackathon'] },
-    { pics: [['digihealth-2','Presenting the ILMA research poster'],['digihealth-1','With the organisers at the Digi-Health Lab Symposium'],['digihealth-3','A talk at the Digi-Health Lab Symposium']], when: 'Sep 2026', title: 'Digi-Health Lab Symposium', role: '3rd place, Student Research Showcase · Middlesex University Dubai', desc: 'ILMA was one of 14 student research projects selected to present at the university\'s first Digi-Health Lab Symposium, alongside healthcare, government, academic and industry speakers. Attendees voted it their 3rd favourite project.', tags: ['ILMA', 'Health informatics', 'Research'] },
+    { pics: [['digihealth-4','Presenting ILMA at the Digi-Health Lab Symposium'],['digihealth-1','With the organisers at the Digi-Health Lab Symposium'],['digihealth-3','A talk at the Digi-Health Lab Symposium']], when: 'Sep 2026', title: 'Digi-Health Lab Symposium', role: '3rd place, Student Research Showcase · Middlesex University Dubai', desc: 'ILMA was one of 14 student research projects selected to present at the university\'s first Digi-Health Lab Symposium, alongside healthcare, government, academic and industry speakers. Attendees voted it their 3rd favourite project.', tags: ['ILMA', 'Health informatics', 'Research'] },
     { pics: [['udpitch-2','Pitching ILMA at the University of Dubai Pitch finals'],['udpitch-1','ILMA pitch deck']], when: 'May 2026', title: 'University of Dubai Pitch Competition', role: 'Finalist · top 12 of 77 teams', desc: 'Our first public pitch of ILMA. We made it through the semi-finals of 30 teams into the final 12, pitching alongside teams with working prototypes and existing companies.', tags: ['ILMA', 'Pitching', 'Femtech'] },
     { pics: [['space42-1','Team holding the Space42 Bounty third-place cheque']], when: 'Feb 2026', title: 'Space42 Bounty Challenge', role: '3rd place · GDG on Campus, University of Birmingham Dubai', desc: 'A weekend hackathon where our team of four designed and built ORION, an AI-powered talent and onboarding partner, and presented it to the judges.', tags: ['ORION', 'Hackathon', 'GDG'] } ] },
   experience: { color: '#d3cbab', title: 'experience', sub: 'Where I\'ve worked and led', items: [
@@ -476,6 +481,58 @@ function render(key){
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { root: $('cardBody'), threshold: .5 });
     $('cardBody').querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); io.observe(v); });
   }
+}
+
+/* hover enlarge for project photos and videos */
+const hz = document.createElement('div');
+hz.className = 'hoverzoom'; hz.hidden = true; document.body.appendChild(hz);
+let hzEl = null, hzAnim = null;
+const hzOrigin = el => {
+  const r = el.getBoundingClientRect(), s = r.width / hz.offsetWidth;
+  return { dx: r.left + r.width / 2 - innerWidth / 2, dy: r.top + r.height / 2 - innerHeight / 2, s };
+};
+const hzT = (o, s) => 'translate(calc(-50% + ' + o.dx + 'px), calc(-50% + ' + o.dy + 'px)) scale(' + s + ')';
+const hzBase = 'translate(-50%,-50%)';
+function hzReset(){
+  hzEl = null; if (hzAnim) hzAnim.cancel(); hzAnim = null;
+  hz.hidden = true; hz.innerHTML = '';
+}
+function hzOpen(el){
+  if (!el || el === hzEl) return;
+  const src = el.querySelector('video, img');
+  if (!src) return;
+  hzReset();
+  hzEl = el;
+  let m;
+  if (el.classList.contains('clip')) {
+    m = document.createElement('video');
+    m.poster = src.getAttribute('poster'); m.muted = true; m.loop = true; m.playsInline = true; m.autoplay = true;
+  } else { m = document.createElement('img'); m.alt = src.alt; }
+  m.src = src.getAttribute('src');
+  hz.appendChild(m);
+  hz.hidden = false;
+  const ready = m.tagName === 'IMG' ? m.decode().catch(() => {}) : new Promise(r => { m.addEventListener('loadedmetadata', r, { once: true }); m.addEventListener('error', r, { once: true }); });
+  ready.then(() => {
+    if (hzEl !== el) return;
+    if (reduce) return;
+    const o = hzOrigin(el);
+    hzAnim = hz.animate([
+      { transform: hzT(o, o.s), opacity: .3 },
+      { transform: hzBase, opacity: 1 }
+    ], { duration: 380, easing: 'cubic-bezier(.22,.8,.24,1)' });
+  });
+}
+function hzClose(el){
+  if (!el || hzEl !== el) return;
+  hzEl = null;
+  if (reduce) { hzReset(); return; }
+  const o = hzOrigin(el);
+  if (hzAnim) hzAnim.cancel();
+  hzAnim = hz.animate([
+    { transform: hzBase, opacity: 1 },
+    { transform: hzT(o, o.s), opacity: 0 }
+  ], { duration: 300, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+  hzAnim.onfinish = () => { if (!hzEl) hzReset(); };
 }
 
 /* open / close */
@@ -519,6 +576,7 @@ async function open(key){
 }
 async function closeCard(toDesk = true){
   if (card.hidden) return;
+  hzReset();
   card.querySelectorAll('video').forEach(v => v.pause());
   const btn = document.querySelector('.note[data-key="' + current + '"]');
   if (!reduce){
@@ -539,7 +597,10 @@ async function close(){ if (busy || !current) return; busy = true; await closeCa
 document.querySelectorAll('.note').forEach(b => b.addEventListener('click', () => open(b.dataset.key)));
 $('closeBtn').addEventListener('click', close);
 veil.addEventListener('click', close);
-$('cardBody').addEventListener('click', e => { const p = e.target.closest('.pic'); if (p) { const im = p.querySelector('img'); $('lightboxImg').src = p.dataset.full; $('lightboxImg').alt = im.alt; $('lightbox').hidden = false; return; } const g = e.target.closest('[data-go]'); if (g) { busy = false; switchTo(g.dataset.go); } });
+const hzCapable = matchMedia('(hover: hover)').matches;
+$('cardBody').addEventListener('pointerover', e => { if (!hzCapable) return; const t = e.target.closest('.pic, .clip'); if (t) hzOpen(t); });
+$('cardBody').addEventListener('pointerout', e => { if (!hzCapable) return; const t = e.target.closest('.pic, .clip'); if (t && !t.contains(e.relatedTarget)) hzClose(t); });
+$('cardBody').addEventListener('click', e => { const p = e.target.closest('.pic'); if (p) { hzReset(); const im = p.querySelector('img'); $('lightboxImg').src = p.dataset.full; $('lightboxImg').alt = im.alt; $('lightbox').hidden = false; return; } const g = e.target.closest('[data-go]'); if (g) { busy = false; switchTo(g.dataset.go); } });
 async function switchTo(key){
   if (busy) return; busy = true;
   await closeCard(false);
